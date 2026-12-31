@@ -19,6 +19,11 @@ st.markdown("""
     div.stButton > button { background-color: #1E293B !important; color: #F8FAFC !important; border: 1px solid #334155 !important; }
     div.stButton > button:hover { border-color: #60A5FA !important; color: #FFFFFF !important; }
     label, .stTextInput label { color: #E2E8F0 !important; }
+    .stTabs [data-baseweb="tab"] { color: #CBD5E1 !important; font-weight: 600; }
+    .stTabs [aria-selected="true"] { color: #F87171 !important; }
+    div.stButton > button { background-color: #1E293B !important; color: #F8FAFC !important; border: 1px solid #334155 !important; }
+    div.stButton > button:hover { border-color: #60A5FA !important; color: #FFFFFF !important; }
+    label, .stTextInput label { color: #E2E8F0 !important; }
     .hero-box {
         background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
         border: 1px solid #334155;
@@ -210,5 +215,6 @@ with tab3:
 
 st.markdown("---")
 st.caption("Phishing URL Threat Scanner • Developed by Aroon Kumar Maheshwari • Python • Scikit-Learn • Streamlit")
+
 
 
