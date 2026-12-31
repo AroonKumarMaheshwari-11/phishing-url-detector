@@ -1,5 +1,7 @@
 ﻿# 🛡️ AI Phishing URL Threat Scanner
 
+🔗 **Live App:** https://phishing-url-detector-fqyzx9elhsounmrzkdeds9.streamlit.app
+
 **Real-time lexical feature extraction & Random Forest threat classification (trained on 58,000+ URLs).**
 
 ## ✨ Key Features
@@ -21,4 +23,5 @@ streamlit run app.py
 
 ## 👤 Author
 **Aroon Kumar Maheshwari** — 2nd Year IT Student | AI/ML & Cybersecurity Developer
+
 
