@@ -6,7 +6,7 @@ def get_model_artifact():
     try:
         return joblib.load("models/live_url_rf.joblib")
     except Exception:
-        host = "https://githubusercontent.com"
+        host = "raw.githubusercontent.com"
         repo = "GregaVrbancic/Phishing-Dataset/master/dataset_small.csv"
         df = pd.read_csv(f"https://{host}/{repo}")
         base_cols = [
@@ -23,4 +23,5 @@ def get_model_artifact():
         clf = RandomForestClassifier(n_estimators=100, max_depth=16, random_state=42, n_jobs=-1)
         clf.fit(df[avail], df["phishing"])
         return {"model": clf, "features": avail}
+
 
