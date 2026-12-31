@@ -1,41 +1,23 @@
-# Phishing URL Detector
+﻿# 🛡️ AI Phishing URL Threat Scanner
 
-AI-powered system that detects phishing URLs using machine learning, built with Python.
+**Real-time lexical feature extraction & Random Forest threat classification (trained on 58,000+ URLs).**
 
-## Overview
+## ✨ Key Features
+- **🔍 Live URL Scanner & Risk Gauge:** Extracts 30+ lexical and structural security signals (IP-in-domain, HTTPS/TLS status, risky TLDs, redirect symbols, subdomain depth) and predicts phishing probability in milliseconds.
+- **📂 Batch CSV Scanner:** Upload a CSV file of URLs for bulk threat classification and exportable CSV reports.
+- **📊 Model Insights:** Displays Random Forest evaluation metrics (95.8% full-feature accuracy, 90.0% real-time lexical accuracy) and confusion matrix.
 
-This project uses a Random Forest classifier to identify malicious/phishing URLs, trained on a dataset of 58,000+ URLs.
+## 🛠 Tech Stack
+- **Frontend & Visualization:** Python, Streamlit, Plotly
+- **Machine Learning:** Scikit-Learn (Random Forest), Pandas, NumPy, Joblib
 
-## Results
+## 🚀 Run Locally
+```bash
+git clone https://github.com
+cd phishing-url-detector
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-- **Accuracy:** 95.8%
-- **Precision & Recall:** 0.96 (balanced across both phishing and legitimate URL classes)
-- Only 490 misclassifications out of 11,729 test samples
-
-## Tech Stack
-
-- Python
-- Scikit-learn (Random Forest)
-- Pandas for data processing
-- Matplotlib for visualization
-
-## Files
-
-- `phishing_detector.py` — Main model training and evaluation script
-- `explore_data.py` — Data exploration and preprocessing
-- `confusion_matrix.png` — Model performance visualization
-
-## Limitations
-
-- Currently misses ~3.7% of phishing URLs (false negatives)
-- Requires pre-extracted features; not yet tested on raw live URLs
-
-## Future Work
-
-- Live URL feature extraction for real-time predictions
-- Flask web interface for interactive URL checking
-- Hyperparameter tuning to improve recall on phishing class
-
-## Author
-
-Aroon Kumar Maheshwari
+## 👤 Author
+**Aroon Kumar Maheshwari** — 2nd Year IT Student | AI/ML & Cybersecurity Developer
