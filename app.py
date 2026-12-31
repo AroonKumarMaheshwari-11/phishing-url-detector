@@ -4,6 +4,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from src.url_extractor import extract_url_features
+from src.scorer import compute_calibrated_risk
 from src.model_loader import get_model_artifact
 
 st.set_page_config(
@@ -72,24 +73,7 @@ clf = artifact["model"]
 feature_cols = artifact["features"]
 
 def predict_single_url(raw_url: str):
-    feats = extract_url_features(raw_url)
-    row = pd.DataFrame([[feats.get(c, 0) for c in feature_cols]], columns=feature_cols)
-    prob_phishing = float(clf.predict_proba(row)[0][1])
-
-    # Heuristic boost for obvious high-risk indicators not in base lexical subset
-    heuristic_score = 0.0
-    if feats["domain_in_ip"] == 1:
-        heuristic_score += 0.25
-    if feats["risky_tld"] == 1:
-        heuristic_score += 0.15
-    if feats["suspicious_keyword"] == 1 and feats["tls_ssl_certificate"] == 0:
-        heuristic_score += 0.15
-    if feats["qty_at_url"] > 0:
-        heuristic_score += 0.20
-
-    risk_pct = min(99.9, round((prob_phishing * 0.8 + heuristic_score) * 100, 1))
-    is_phishing = risk_pct >= 50.0
-    return is_phishing, risk_pct, feats
+    return compute_calibrated_risk(raw_url, clf, feature_cols)
 
 def make_risk_gauge(risk_pct: float):
     color = "#EF4444" if risk_pct >= 50 else ("#F59E0B" if risk_pct >= 30 else "#10B981")
@@ -216,6 +200,7 @@ with tab3:
 
 st.markdown("---")
 st.caption("Phishing URL Threat Scanner • Developed by Aroon Kumar Maheshwari • Python • Scikit-Learn • Streamlit")
+
 
 
 
