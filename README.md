@@ -13,7 +13,7 @@
 
 ## 🚀 Run Locally
 ```bash
-git clone https://github.com
+git clone https://github.com/AroonKumarMaheshwari-11/phishing-url-detector.git
 cd phishing-url-detector
 pip install -r requirements.txt
 streamlit run app.py
@@ -21,3 +21,4 @@ streamlit run app.py
 
 ## 👤 Author
 **Aroon Kumar Maheshwari** — 2nd Year IT Student | AI/ML & Cybersecurity Developer
+
