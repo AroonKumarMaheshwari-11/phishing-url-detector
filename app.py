@@ -4,6 +4,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from src.url_extractor import extract_url_features
+from src.model_loader import get_model_artifact
 
 st.set_page_config(
     page_title="Phishing URL Detector • AI Threat Scanner",
@@ -64,7 +65,7 @@ st.markdown("""
 
 @st.cache_resource
 def load_artifact():
-    return joblib.load("models/live_url_rf.joblib")
+    return get_model_artifact()
 
 artifact = load_artifact()
 clf = artifact["model"]
@@ -215,6 +216,7 @@ with tab3:
 
 st.markdown("---")
 st.caption("Phishing URL Threat Scanner • Developed by Aroon Kumar Maheshwari • Python • Scikit-Learn • Streamlit")
+
 
 
 
